@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Pesquisa de Demandas em Eventos no Município de Tibau-RN: projeto de extensão do IFRN que ouve o público dos eventos.">
+
+    <title>Pesquisa de Demandas em Eventos no Município de Tibau-RN</title>
+
+    <link rel="stylesheet" href="Page.css">
+</head>
+
+<body class="p2">
+
+
+    <main>
+
+<section class="detalhes projeto tema-mar">
+
+    <a href="page.html" class="voltar">
+        ← Voltar aos projetos
+    </a>
+
+    <div class="projeto-hero2">
+
+        <div class="hero2-texto">
+            <h1>
+                Pesquisa de Demandas em Eventos
+                no Município de <span class="sem-quebra">Tibau-RN</span>
+            </h1>
+
+            <p class="hero2-tipo">Projeto de extensão</p>
+
+            <dl class="hero2-dados">
+                <div>
+                    <dt>Município</dt>
+                    <dd>Tibau-RN</dd>
+                </div>
+                <div>
+                    <dt>Instituição</dt>
+                    <dd>IFRN</dd>
+                </div>
+                <div>
+                    <dt>Atividade</dt>
+                    <dd>Pesquisa com o público dos eventos</dd>
+                </div>
+            </dl>
+        </div>
+
+        <figure class="hero2-cartaz">
+            <img src="imagens/tibau-equipe.jpg"
+                 width="1280" height="960"
+                 alt="Quatro pessoas posam sorrindo dentro de um estande: dois homens e dois estudantes, uma delas com o uniforme do IFRN.">
+        </figure>
+
+    </div>
+
+    <section class="secao">
+
+    <h2>Sobre o projeto</h2>
+
+    <p>
+        O projeto realiza pesquisas de demanda com o público de eventos em Pipa, 
+        distrito de Tibau do Sul/RN, com foco na 5ª edição do Mana Fest 2026. 
+        A iniciativa identifica os interesses e comportamentos dos visitantes para 
+        auxiliar no planejamento e no fortalecimento do turismo de eventos local.
+    </p>
+
+    <p>
+        A proposta dá continuidade ao projeto executado em 2025 (Edital nº 03/2025 – 
+        PROEX/IFRN) e conta com parcerias de destaque, como o Projeto Tamar.
+    </p>
+
+</section>
+
+    <section class="secao">
+
+        <h2>A pesquisa em campo</h2>
+
+        <p class="intro">
+            A equipe aborda o público do evento, conversa e entrega
+            material. Clique em uma foto para ampliar.
+        </p>
+
+        <div class="galeria2-obras">
+
+            <figure>
+                <button type="button" class="obra2-img">
+                    <img src="imagens/tibau-entrega-1.jpg" width="960" height="1280" loading="lazy"
+                         alt="Estudante de camiseta preta entrega um cartão a uma visitante de vestido vermelho e branco.">
+                </button>
+                <figcaption class="legenda">
+                    Estudantes entregam materiais a uma visitante.
+                </figcaption>
+            </figure>
+
+            <figure>
+                <button type="button" class="obra2-img">
+                    <img src="imagens/tibau-entrega-2.jpg" width="960" height="1280" loading="lazy"
+                         alt="Estudante entrega um papel a uma visitante de blusa verde-limão, enquanto uma colega de uniforme aguarda ao fundo.">
+                </button>
+                <figcaption class="legenda">
+                    Entrega de material durante a abordagem.
+                </figcaption>
+            </figure>
+
+            <figure>
+                <button type="button" class="obra2-img">
+                    <img src="imagens/tibau-conversa.jpg" width="960" height="1280" loading="lazy"
+                         alt="Dois estudantes conversam com uma visitante de cabelo grisalho, que segura um papel.">
+                </button>
+                <figcaption class="legenda">
+                    Estudantes conversam com uma visitante.
+                </figcaption>
+            </figure>
+
+            <figure>
+                <button type="button" class="obra2-img">
+                    <img src="imagens/tibau-familia.jpg" width="960" height="1280" loading="lazy"
+                         alt="Estudante explica algo a uma família com crianças, enquanto uma colega de uniforme observa ao fundo.">
+                </button>
+                <figcaption class="legenda">
+                    A equipe conversa com uma família.
+                </figcaption>
+            </figure>
+
+        </div>
+
+    </section>
+
+</section>
+
+    </main>
+
+    <footer class="rodape">
+        Pesquisa de Demandas em Eventos no Município de Tibau-RN · IFRN
+    </footer>
+
+    <dialog class="visor" id="visor" aria-label="Imagem ampliada">
+        <div class="visor-conteudo">
+            <button type="button" id="visor-fechar">Fechar</button>
+            <img id="visor-img" src="" alt="">
+            <p id="visor-legenda"></p>
+        </div>
+    </dialog>
+
+    <script>
+        const visor = document.getElementById("visor");
+        const visorImg = document.getElementById("visor-img");
+        const visorLegenda = document.getElementById("visor-legenda");
+
+        document.querySelectorAll(".obra2-img").forEach(function (botao) {
+            botao.addEventListener("click", function () {
+                const img = botao.querySelector("img");
+                const legenda = botao.parentElement.querySelector("figcaption");
+
+                visorImg.src = img.src;
+                visorImg.alt = img.alt;
+                visorLegenda.textContent = legenda
+                    ? legenda.innerText.replace(/\s*\n\s*/g, ". ")
+                    : img.alt;
+
+                visor.showModal();
+            });
+        });
+
+        document.getElementById("visor-fechar").addEventListener("click", function () {
+            visor.close();
+        });
+
+        visor.addEventListener("click", function (evento) {
+            if (evento.target === visor) {
+                visor.close();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
