@@ -1016,7 +1016,11 @@ body.home {
 .home .rodape-home strong {
     color: white;
 }
-
+@media (min-width: 851px) {
+    .home .card-banner {
+        grid-column: 2;
+    }
+}
 @media (max-width: 900px) {
     .home .equipe-lista {
         grid-template-columns: repeat(2, 1fr);
