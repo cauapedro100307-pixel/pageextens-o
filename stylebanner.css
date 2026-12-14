@@ -1,0 +1,192 @@
+/* ===== Banner "Extensão que transforma" ===== */
+
+html, body { margin: 0; padding: 0; }
+
+.bx {
+  --verde: #0b3d2e;
+  --verde2: #2e9e4f;
+  --rosa: #c8288a;
+  --ouro: #e0a21f;
+  --texto: #1c1f1e;
+  --muted: #6b716f;
+  --pad: clamp(20px, 5vw, 90px);
+
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--texto);
+  background: #fff;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bx, .bx * { box-sizing: border-box; }
+
+/* ----- Botão de voltar ----- */
+.bx-topo {
+  padding: 16px var(--pad);
+  background: #fff;
+  border-bottom: 1px solid #e3e3df;
+}
+
+.bx-voltar {
+  display: inline-block;
+  color: var(--verde);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.bx-voltar:hover { text-decoration: underline; }
+
+.bx-voltar:focus-visible {
+  outline: 3px solid var(--verde2);
+  outline-offset: 3px;
+}
+
+/* ----- Seções dos projetos ----- */
+.bx-sec {
+  --cor-txt: #fff;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px;
+  flex: 1;
+  padding: clamp(24px, 3vw, 48px) var(--pad);
+  border-left: 12px solid var(--cor);
+  align-items: center;
+}
+
+.bx-sec:nth-of-type(even) { background: #f6f6f3; }
+
+.bx-1 { --cor: var(--verde2); }
+.bx-2 { --cor: var(--rosa); }
+.bx-3 { --cor: var(--ouro); --cor-txt: #1c1f1e; }
+
+/* ----- Panfletos ----- */
+.bx-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 560px;
+}
+
+.bx-card {
+  margin: 0;
+  background: #fff;
+  border: 1px solid #e3e3df;
+  border-radius: 6px;
+  padding: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+.bx-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 3px;
+  background: linear-gradient(160deg, var(--cor), #222);
+}
+
+/* ----- Textos ----- */
+.bx-tag {
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--cor);
+  margin: 0 0 10px;
+}
+
+.bx-sec h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 0 0 10px;
+  font-size: clamp(22px, 3.4vw, 28px);
+  line-height: 1.15;
+}
+
+.bx-sec p.bx-d {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.bx-sec ul { list-style: none; margin: 0 0 22px; padding: 0; }
+
+.bx-sec li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 9px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.bx-sec li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .5em;
+  width: 9px;
+  height: 9px;
+  background: var(--cor);
+}
+
+.bx-meta {
+  border-top: 1px solid #d9d9d4;
+  padding-top: 12px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.bx-meta strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--texto);
+}
+
+/* ----- Botão "Ver projeto" ----- */
+.bx-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--cor);
+  color: var(--cor-txt);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform .2s;
+}
+
+.bx-link:hover { transform: translateY(-2px); }
+
+.bx-link:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 3px;
+}
+
+/* ----- Rodapé ----- */
+.bx-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px var(--pad);
+  border-top: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.bx-foot strong { color: var(--verde); }
+.bx-foot span { color: var(--muted); }
+
+/* ----- Celular ----- */
+@media (max-width: 720px) {
+  .bx-sec { grid-template-columns: 1fr; border-left-width: 8px; }
+}
